@@ -42,7 +42,7 @@ export async function ServicesSection() {
                   </Link>
                   <div className="flex flex-1 flex-col p-5">
                     <Link href={`/services/${service.slug}`}>
-                      <h3 className="text-lg font-bold text-white transition group-hover:text-orange">
+                      <h3 className="text-lg font-bold text-text-main transition group-hover:text-orange">
                         {service.title}
                       </h3>
                     </Link>

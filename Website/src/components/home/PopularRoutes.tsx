@@ -9,7 +9,7 @@ export function PopularRoutes() {
       <div className="container-site">
         <div className="mb-6 flex flex-col gap-4 md:mb-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-text-main md:text-3xl">
               POPULAR ROUTES & PRICING
             </h2>
             <p className="mt-2 text-sm text-text-secondary">One Way · Clear starting fares · Pan-India service</p>
@@ -39,7 +39,7 @@ export function PopularRoutes() {
                     <div>
                       <Link
                         href={`/routes/${route.slug}`}
-                        className="font-semibold text-white hover:text-blue"
+                        className="font-semibold text-text-main hover:text-blue"
                       >
                         {route.from} to {route.to}
                       </Link>
@@ -59,7 +59,7 @@ export function PopularRoutes() {
                   </p>
                   <Link
                     href={`/routes/${route.slug}`}
-                    className="inline-flex items-center justify-center rounded-md bg-orange px-3 py-2 text-xs font-bold text-white hover:bg-orange-secondary"
+                    className="inline-flex items-center justify-center rounded-md bg-orange px-3 py-2 text-xs font-bold text-text-main hover:bg-orange-secondary"
                   >
                     Book Now
                   </Link>

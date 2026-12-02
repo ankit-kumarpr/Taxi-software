@@ -49,6 +49,17 @@ const PERMISSION_GROUPS = [
         ],
     },
     {
+        key: "customers",
+        label: "Customers",
+        permissions: [
+            { key: "customers.view", label: "View customers" },
+            { key: "customers.create", label: "Convert lead to customer" },
+            { key: "customers.edit", label: "Edit customer" },
+            { key: "customers.verify", label: "Change type (Unverified / Verified / B2B)" },
+            { key: "customers.delete", label: "Delete customer" },
+        ],
+    },
+    {
         key: "quotations",
         label: "Quotations",
         permissions: [
@@ -136,6 +147,12 @@ const PERMISSION_GROUPS = [
             { key: "packages.status", label: "Change website package status" },
             { key: "packages.delete", label: "Delete website package" },
             { key: "packages.manage", label: "Full website package management" },
+            { key: "vehicle_categories.view", label: "View website vehicle categories" },
+            { key: "vehicle_categories.create", label: "Create website vehicle category" },
+            { key: "vehicle_categories.edit", label: "Edit website vehicle category" },
+            { key: "vehicle_categories.status", label: "Change website vehicle category status" },
+            { key: "vehicle_categories.delete", label: "Delete website vehicle category" },
+            { key: "vehicle_categories.manage", label: "Full website vehicle category management" },
         ],
     },
 ];

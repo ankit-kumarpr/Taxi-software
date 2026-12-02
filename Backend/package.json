@@ -29,5 +29,9 @@
     "socket.io": "^4.8.4",
     "swagger-jsdoc": "^6.3.0",
     "swagger-ui-express": "^5.0.1"
+  },
+  "overrides": {
+    "glob": "^14.0.7",
+    "minimatch": "^11.0.9"
   }
 }

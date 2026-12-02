@@ -45,7 +45,7 @@ export async function DestinationsSection() {
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
             {packages.map((pkg, i) => (
               <Reveal key={pkg.slug} delay={i * 0.05} className="h-full">
-                <article className="group grid h-full overflow-hidden rounded-3xl border border-white/10 bg-[#0c1018] shadow-[0_20px_50px_rgba(0,0,0,0.35)] transition duration-300 hover:border-orange/35 hover:shadow-[0_24px_60px_rgba(225,29,46,0.12)] sm:grid-cols-[240px_minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)]">
+                <article className="group grid h-full overflow-hidden rounded-3xl border border-border bg-bg-card shadow-[0_16px_40px_rgba(15,39,68,0.08)] transition duration-300 hover:border-orange/35 hover:shadow-[0_20px_48px_rgba(225,29,46,0.1)] sm:grid-cols-[240px_minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)]">
                   <Link
                     href={`/tour-packages/${pkg.slug}`}
                     className="relative isolate block h-[200px] w-full overflow-hidden sm:h-auto sm:min-h-[260px]"
@@ -59,13 +59,13 @@ export async function DestinationsSection() {
                         className="object-cover object-center transition duration-700 group-hover:scale-105"
                       />
                     ) : (
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/40 text-text-secondary/40">
+                      <div className="absolute inset-0 flex items-center justify-center bg-bg-secondary text-text-secondary/40">
                         <Gift className="h-10 w-10" />
                       </div>
                     )}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-black/25" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2744]/25 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-[#0f2744]/15" />
                     {pkg.duration ? (
-                      <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                      <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-border bg-bg-card/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-text-main backdrop-blur-md">
                         <Clock className="h-3.5 w-3.5 text-orange" />
                         {pkg.duration}
                       </span>
@@ -85,7 +85,7 @@ export async function DestinationsSection() {
                     )}
 
                     <Link href={`/tour-packages/${pkg.slug}`} className="mt-2">
-                      <h3 className="text-xl font-bold leading-snug text-white transition group-hover:text-orange sm:text-2xl">
+                      <h3 className="text-xl font-bold leading-snug text-text-main transition group-hover:text-orange sm:text-2xl">
                         {pkg.title}
                       </h3>
                     </Link>
@@ -94,7 +94,7 @@ export async function DestinationsSection() {
                       {pkg.summary}
                     </p>
 
-                    <div className="mt-5 flex items-end justify-between gap-3 border-t border-white/10 pt-4">
+                    <div className="mt-5 flex items-end justify-between gap-3 border-t border-border pt-4">
                       <div>
                         <p className="text-[11px] uppercase tracking-wide text-text-secondary">
                           Starting from
@@ -104,7 +104,7 @@ export async function DestinationsSection() {
                             {formatINR(pkg.samplePriceFrom)}
                           </p>
                         ) : (
-                          <p className="mt-0.5 text-sm font-semibold text-white">On request</p>
+                          <p className="mt-0.5 text-sm font-semibold text-text-main">On request</p>
                         )}
                       </div>
                     </div>

@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { fleet } from "@/data/fleet";
 import { listPublishedBlogs } from "@/lib/blogs";
 import { listPublishedPackages } from "@/lib/packages";
 import { listPublishedServices } from "@/lib/services";
+import { listPublishedVehicleCategories } from "@/lib/vehicleCategories";
 import { siteConfig } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -20,10 +20,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/terms",
   ];
 
-  const [{ posts: blogPosts }, { services }, { packages }] = await Promise.all([
+  const [{ posts: blogPosts }, { services }, { packages }, { categories }] = await Promise.all([
     listPublishedBlogs({ page: 1, limit: 100 }),
     listPublishedServices({ page: 1, limit: 100 }),
     listPublishedPackages({ page: 1, limit: 100 }),
+    listPublishedVehicleCategories({ page: 1, limit: 100 }),
   ]);
 
   return [
@@ -39,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    ...fleet.map((v) => ({
+    ...categories.map((v) => ({
       url: `${base}/fleet/${v.slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,

@@ -133,7 +133,7 @@ export default async function PackageDetailPage({ params }: Props) {
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {inclusions?.length ? (
                   <section className="rounded-2xl border border-border bg-bg-card p-5">
-                    <h2 className="text-lg font-bold text-white">Included</h2>
+                    <h2 className="text-lg font-bold text-text-main">Included</h2>
                     <ul className="mt-4 space-y-3">
                       {inclusions.map((item) => (
                         <li key={item} className="flex items-start gap-3 text-sm text-text-secondary">
@@ -146,7 +146,7 @@ export default async function PackageDetailPage({ params }: Props) {
                 ) : null}
                 {pkg.excludes?.length ? (
                   <section className="rounded-2xl border border-border bg-bg-card p-5">
-                    <h2 className="text-lg font-bold text-white">Not included</h2>
+                    <h2 className="text-lg font-bold text-text-main">Not included</h2>
                     <ul className="mt-4 space-y-3">
                       {pkg.excludes.map((item) => (
                         <li key={item} className="flex items-start gap-3 text-sm text-text-secondary">

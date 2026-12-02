@@ -24,7 +24,7 @@ export function FaqPreview() {
               key={faq.id}
               className="group rounded-xl border border-border bg-bg-card px-4 py-3 open:border-orange/40"
             >
-              <summary className="cursor-pointer list-none font-semibold text-white marker:content-none">
+              <summary className="cursor-pointer list-none font-semibold text-text-main marker:content-none">
                 <span className="flex items-center justify-between gap-3">
                   {faq.question}
                   <span className="text-orange transition group-open:rotate-45">+</span>

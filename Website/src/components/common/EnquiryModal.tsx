@@ -48,7 +48,7 @@ export function EnquiryModal({ open, onClose, contextLabel }: EnquiryModalProps)
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-white transition hover:bg-black/60"
+          className="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-text-main transition hover:bg-black/60"
           aria-label="Close"
         >
           <X className="h-5 w-5" />

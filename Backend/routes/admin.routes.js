@@ -34,6 +34,7 @@ router.use("/vendor-types", require("./vendorType.routes"));
 router.use("/vendors", require("./vendor.routes"));
 router.use("/trip-types", require("./tripType.routes"));
 router.use("/leads", require("./lead.routes"));
+router.use("/customers", require("./customer.routes"));
 router.use("/notifications", require("./notification.routes"));
 router.use("/company-profile", require("./companyProfile.routes"));
 router.use("/quotations", require("./quotation.routes"));
@@ -46,6 +47,7 @@ router.use("/trips", require("./adminTrips.routes"));
 router.use("/blogs", require("./blog.routes"));
 router.use("/services", require("./service.routes"));
 router.use("/packages", require("./package.routes"));
+router.use("/vehicle-categories", require("./vehicleCategory.routes"));
 
 // ─── Departments ─────────────────────────────────────────────────────────────
 

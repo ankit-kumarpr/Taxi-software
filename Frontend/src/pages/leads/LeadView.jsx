@@ -14,6 +14,7 @@ import {
   Ban,
   Receipt,
   CheckCircle2,
+  UserPlus,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { Button } from "../../components/ui/Button";
@@ -37,6 +38,22 @@ import { AdminCompleteTripModal } from "./AdminCompleteTripModal";
 import { useNotifications } from "../../context/NotificationContext";
 import { Can } from "../../components/auth/Can";
 import { useAuth } from "../../context/AuthContext";
+import {
+  customerService,
+  customerTypeLabel,
+  customerTypeColor,
+} from "../../services/customerService";
+
+const apiOrigin = (import.meta.env.VITE_API_URL || "").replace(/\/api\/v1\/?$/i, "");
+
+const ADDRESS_PROOF_LABELS = {
+  AADHAAR: "Aadhaar",
+  PAN: "PAN",
+  DL: "Driving Licence",
+  VOTER: "Voter ID",
+  PASSPORT: "Passport",
+  OTHER: "Other govt ID",
+};
 
 function Info({ label, value }) {
   return (
@@ -121,6 +138,7 @@ export function LeadView() {
   const [cancelling, setCancelling] = useState(false);
   const [invoiceLoading, setInvoiceLoading] = useState(false);
   const [adminCompleteOpen, setAdminCompleteOpen] = useState(false);
+  const [creatingCustomer, setCreatingCustomer] = useState(false);
 
   const load = async () => {
     try {
@@ -321,6 +339,53 @@ export function LeadView() {
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <Can permission="customers.create">
+            {lead.customerId?._id || lead.customerId ? (
+              <Link
+                to={`/dashboard/customers/${lead.customerId._id || lead.customerId}`}
+              >
+                <Button variant="outline">
+                  <User className="mr-2 h-4 w-4" />
+                  View customer
+                  {lead.customerId?.type ? (
+                    <span
+                      className={cn(
+                        "ml-2 rounded-full px-2 py-0.5 text-[10px] font-medium",
+                        customerTypeColor(lead.customerId.type)
+                      )}
+                    >
+                      {customerTypeLabel(lead.customerId.type)}
+                    </span>
+                  ) : null}
+                </Button>
+              </Link>
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                disabled={creatingCustomer}
+                onClick={async () => {
+                  try {
+                    setCreatingCustomer(true);
+                    const res = await customerService.createFromLead(lead._id);
+                    toast.success(res.data.message || "Customer created");
+                    await load();
+                    const type = res.data.data?.type || "UNVERIFIED";
+                    navigate(`/dashboard/customers/type/${type}`);
+                  } catch (error) {
+                    toast.error(
+                      error.response?.data?.message || "Could not create customer"
+                    );
+                  } finally {
+                    setCreatingCustomer(false);
+                  }
+                }}
+              >
+                <UserPlus className="mr-2 h-4 w-4" />
+                {creatingCustomer ? "Converting..." : "Convert to customer"}
+              </Button>
+            )}
+          </Can>
           <Can permission="leads.create">
             <Link to={`/dashboard/leads/create?fromLead=${lead._id}`}>
               <Button variant="outline">
@@ -463,6 +528,31 @@ export function LeadView() {
             <Info label="Mobile" value={lead.mobileNumber} />
             <Info label="Email" value={lead.email} />
             <Info label="Source" value={leadSourceLabel(lead.leadSource)} />
+            {lead.customerId?._id || lead.customerId ? (
+              <div className="sm:col-span-2">
+                <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
+                  CRM customer
+                </dt>
+                <dd className="mt-1 flex flex-wrap items-center gap-2">
+                  <Link
+                    to={`/dashboard/customers/${lead.customerId._id || lead.customerId}`}
+                    className="text-sm font-medium text-primary hover:underline"
+                  >
+                    {lead.customerId.customerId || "View customer"}
+                  </Link>
+                  {lead.customerId?.type ? (
+                    <span
+                      className={cn(
+                        "inline-flex rounded-full px-2 py-0.5 text-xs font-medium",
+                        customerTypeColor(lead.customerId.type)
+                      )}
+                    >
+                      {customerTypeLabel(lead.customerId.type)}
+                    </span>
+                  ) : null}
+                </dd>
+              </div>
+            ) : null}
           </dl>
         </Card>
 
@@ -490,23 +580,30 @@ export function LeadView() {
               }
             />
             <Info label="Cab Type" value={lead.cabType?.name} />
-            {lead.addressProofType ? (
-              <Info label="Address proof type" value={lead.addressProofType} />
-            ) : null}
-            {lead.addressProof?.url ? (
-              <div>
+            {lead.addressProofType || lead.addressProof?.url ? (
+              <div className="sm:col-span-2">
                 <dt className="text-xs font-medium uppercase tracking-wide text-slate-500">
                   Address proof
                 </dt>
-                <dd className="mt-1">
-                  <a
-                    href={`${(import.meta.env.VITE_API_URL || "").replace(/\/api\/v1\/?$/i, "")}${lead.addressProof.url}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-sm font-medium text-primary hover:underline"
-                  >
-                    {lead.addressProof.originalName || "View document"}
-                  </a>
+                <dd className="mt-1 flex flex-wrap items-center gap-2">
+                  {lead.addressProofType ? (
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                      {ADDRESS_PROOF_LABELS[lead.addressProofType] || lead.addressProofType}
+                    </span>
+                  ) : null}
+                  {lead.addressProof?.url ? (
+                    <a
+                      href={`${apiOrigin}${lead.addressProof.url}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                    >
+                      <FileText className="h-3.5 w-3.5" />
+                      {lead.addressProof.originalName || "View document"}
+                    </a>
+                  ) : (
+                    <span className="text-[13px] text-slate-500">No file uploaded</span>
+                  )}
                 </dd>
               </div>
             ) : null}

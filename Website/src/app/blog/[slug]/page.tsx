@@ -137,7 +137,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
               {post.otherImages?.length ? (
                 <div className="mt-8">
-                  <h2 className="mb-4 text-lg font-semibold text-white">Gallery</h2>
+                  <h2 className="mb-4 text-lg font-semibold text-text-main">Gallery</h2>
                   <div className="grid gap-3 sm:grid-cols-2">
                     {post.otherImages.map((src) => (
                       <div

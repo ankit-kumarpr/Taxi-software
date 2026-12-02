@@ -33,6 +33,11 @@ export const PERMISSION_META = {
   "leads.open_bid": "Open bid round",
   "leads.accept_bid": "Accept vendor bid",
   "leads.cancel_bid": "Cancel bid round",
+  "customers.view": "View customers",
+  "customers.create": "Convert lead to customer",
+  "customers.edit": "Edit customer",
+  "customers.verify": "Change type (Unverified / Verified / B2B)",
+  "customers.delete": "Delete customer",
   "quotations.view": "View quotations",
   "quotations.create": "Create quotation",
   "quotations.edit": "Edit quotation",
@@ -69,6 +74,12 @@ export const PERMISSION_META = {
   "accounts.payments": "View payments",
   "accounts.quotations": "View quotation finance",
   "accounts.payouts": "View vendor payouts",
+  "vehicle_categories.view": "View website vehicle categories",
+  "vehicle_categories.create": "Create website vehicle category",
+  "vehicle_categories.edit": "Edit website vehicle category",
+  "vehicle_categories.status": "Change website vehicle category status",
+  "vehicle_categories.delete": "Delete website vehicle category",
+  "vehicle_categories.manage": "Full website vehicle category management",
 };
 
 export const NAV_PERMISSIONS = {
@@ -77,6 +88,7 @@ export const NAV_PERMISSIONS = {
   "/dashboard/staff": "staff.view",
   "/dashboard/company-profile": "company.view",
   "/dashboard/leads": "leads.view",
+  "/dashboard/customers": "customers.view",
   "/dashboard/live-bids": "bids.view",
   "/dashboard/vendors": "vendors.view",
   "/dashboard/vendor-types": "vendor_types.view",

@@ -189,10 +189,8 @@ export const leadService = {
   changeStatus: (id, status) => api.patch(`/admin/leads/status/${id}`, { status }),
   cancel: (id, reason) => api.post(`/admin/leads/${id}/cancel`, { reason }),
   confirm: (id, data = {}) => {
-    const isForm = typeof FormData !== "undefined" && data instanceof FormData;
-    return api.post(`/admin/leads/${id}/confirm`, data, isForm
-      ? { headers: { "Content-Type": "multipart/form-data" } }
-      : undefined);
+    // Let the browser set multipart boundary — do not force Content-Type
+    return api.post(`/admin/leads/${id}/confirm`, data);
   },
   verifyAdvance: (id, data) => api.post(`/admin/leads/${id}/verify-advance`, data),
   remove: (id) => api.delete(`/admin/leads/${id}`),

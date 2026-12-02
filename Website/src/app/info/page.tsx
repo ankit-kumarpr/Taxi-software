@@ -36,7 +36,7 @@ export default function InfoPage() {
               key={page.slug}
               className="flex flex-col rounded-2xl border border-border bg-bg-card p-6"
             >
-              <h2 className="text-xl font-bold text-white">{page.title}</h2>
+              <h2 className="text-xl font-bold text-text-main">{page.title}</h2>
               <p className="mt-3 flex-1 leading-7 text-text-secondary">{page.summary}</p>
               <Link
                 href={`/info/${page.slug}`}

@@ -38,7 +38,7 @@ export function HowItWorks() {
                   Step {i + 1}
                 </span>
                 <step.icon className="mx-auto mt-2 h-8 w-8 text-orange" />
-                <h3 className="mt-4 text-lg font-bold text-white">{step.title}</h3>
+                <h3 className="mt-4 text-lg font-bold text-text-main">{step.title}</h3>
                 <p className="mt-2 text-sm text-text-secondary">{step.text}</p>
               </div>
             </Reveal>

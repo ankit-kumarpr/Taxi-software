@@ -3,30 +3,30 @@ import { Car, Users } from "lucide-react";
 import { MediaImage } from "@/components/common/MediaImage";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { listPublishedVehicles } from "@/lib/vehicles";
+import { listPublishedVehicleCategories } from "@/lib/vehicleCategories";
 
 export async function FleetSection() {
-  const { vehicles } = await listPublishedVehicles({ page: 1, limit: 8 });
+  const { categories } = await listPublishedVehicleCategories({ page: 1, limit: 8 });
 
   return (
     <section className="section-pad bg-bg-main">
       <div className="container-site">
         <SectionHeading
           eyebrow="Our Fleet"
-          title="Available Vehicles"
+          title="Vehicle Categories"
           description="Choose a category that fits passengers, luggage and road type. Models vary by availability."
         />
 
-        {vehicles.length === 0 ? (
+        {categories.length === 0 ? (
           <p className="mt-10 text-center text-sm text-text-secondary">
-            Vehicles will appear here once added from the admin panel.
+            Vehicle categories will appear here once published from the admin panel.
           </p>
         ) : (
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {vehicles.map((vehicle, i) => (
+            {categories.map((vehicle, i) => (
               <Reveal key={vehicle.id} delay={i * 0.05}>
                 <Link
-                  href="/contact"
+                  href={`/fleet/${vehicle.slug}`}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-bg-card transition hover:border-orange/40"
                 >
                   <div className="relative aspect-[16/10] bg-black/30">
@@ -45,13 +45,16 @@ export async function FleetSection() {
                     )}
                   </div>
                   <div className="flex flex-1 flex-col p-4">
-                    <h3 className="text-lg font-bold text-white group-hover:text-orange">{vehicle.name}</h3>
-                    <p className="mt-1 text-xs text-text-secondary">{vehicle.category}</p>
+                    <h3 className="text-lg font-bold text-text-main group-hover:text-orange">
+                      {vehicle.name}
+                    </h3>
                     <p className="mt-3 flex items-center gap-1.5 text-sm text-text-secondary">
                       <Users className="h-4 w-4 text-orange" />
                       {vehicle.seats ? `${vehicle.seats} seats` : "Seats on request"}
                     </p>
-                    <p className="mt-2 line-clamp-2 flex-1 text-sm text-text-secondary">{vehicle.summary}</p>
+                    <p className="mt-2 line-clamp-2 flex-1 text-sm text-text-secondary">
+                      {vehicle.summary}
+                    </p>
                   </div>
                 </Link>
               </Reveal>

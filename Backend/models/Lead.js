@@ -124,6 +124,13 @@ const leadSchema = new mongoose.Schema({
         lowercase: true,
         default: null,
     },
+    /** Linked CRM customer (created from lead or matched by mobile) */
+    customerId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Customer",
+        default: null,
+        index: true,
+    },
     leadSource: {
         type: String,
         enum: LEAD_SOURCES,

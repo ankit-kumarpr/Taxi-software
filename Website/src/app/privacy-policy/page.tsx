@@ -59,7 +59,7 @@ export default function PrivacyPolicyPage() {
           <div className="space-y-5">
             {sections.map((section) => (
               <section key={section.heading} className="rounded-xl border border-border bg-bg-card p-6">
-                <h2 className="text-xl font-bold text-white">{section.heading}</h2>
+                <h2 className="text-xl font-bold text-text-main">{section.heading}</h2>
                 <p className="mt-3 leading-7 text-text-secondary">{section.body}</p>
               </section>
             ))}

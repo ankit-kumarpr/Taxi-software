@@ -16,7 +16,7 @@ export function PageHero({
   return (
     <section
       className={cn(
-        "border-b border-border bg-gradient-to-b from-[#111827] to-[#0a0a0b]",
+        "border-b border-border bg-gradient-to-b from-[#eaf2ff] to-[#f4f7fb]",
         compact ? "pt-24 pb-8 md:pt-28 md:pb-10" : "pt-28 pb-12 md:pt-32"
       )}
     >
@@ -26,7 +26,7 @@ export function PageHero({
         </div>
         <h1
           className={cn(
-            "w-full font-bold tracking-tight text-white",
+            "w-full font-bold tracking-tight text-text-main",
             compact
               ? "text-xl leading-snug md:text-2xl lg:text-[1.75rem]"
               : "max-w-3xl text-3xl md:text-4xl lg:text-5xl"

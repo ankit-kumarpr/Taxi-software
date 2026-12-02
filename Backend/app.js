@@ -99,6 +99,7 @@ app.use("/api/v1/blogs", require("./routes/blog.public.routes"));
 app.use("/api/v1/services", require("./routes/service.public.routes"));
 app.use("/api/v1/packages", require("./routes/package.public.routes"));
 app.use("/api/v1/website/vehicles", require("./routes/vehicle.public.routes"));
+app.use("/api/v1/website/vehicle-categories", require("./routes/vehicleCategory.public.routes"));
 app.use("/api/v1/website/inquiries", require("./routes/websiteInquiry.routes"));
 
 app.get("/api/v1/health", (req, res) => {

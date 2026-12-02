@@ -39,7 +39,7 @@ export default async function BlogPage() {
           {posts.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-bg-card px-6 py-20 text-center">
               <FileText className="mb-3 h-10 w-10 text-text-secondary/50" aria-hidden />
-              <p className="text-lg font-semibold text-white">No articles yet</p>
+              <p className="text-lg font-semibold text-text-main">No articles yet</p>
               <p className="mt-2 max-w-md text-sm text-text-secondary">
                 Published blogs from the CRM will appear here automatically.
               </p>
@@ -76,7 +76,7 @@ export default async function BlogPage() {
                           {post.readTime}
                         </span>
                       </div>
-                      <h2 className="mt-3 text-xl font-bold text-white group-hover:text-orange">
+                      <h2 className="mt-3 text-xl font-bold text-text-main group-hover:text-orange">
                         {post.title}
                       </h2>
                       <p className="mt-2 text-sm leading-6 text-text-secondary">{post.excerpt}</p>

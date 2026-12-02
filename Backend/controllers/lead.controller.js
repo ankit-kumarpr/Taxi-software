@@ -99,7 +99,8 @@ const populateLead = (query) =>
         .populate("assignedVehicle", "vehicleId vehicleNumber")
         .populate("confirmedQuotation", "quotationId tripAmount gstAmount grandTotal")
         .populate("activeVendorOffer")
-        .populate("cancelledBy", "name email");
+        .populate("cancelledBy", "name email")
+        .populate("customerId", "customerId name mobileNumber email type companyName");
 
 const CANCELLABLE_BEFORE_PICKUP = new Set([
     "PENDING",
@@ -739,6 +740,8 @@ const confirmLead = async (req, res, next) => {
                         advanceAmount: amount,
                         exactPickupLocation: lead.exactPickupLocation,
                         exactDropLocation: lead.exactDropLocation,
+                        addressProofType: lead.addressProofType,
+                        addressProof: lead.addressProof,
                     },
                     customer: {
                         name: lead.customerName,
@@ -787,6 +790,8 @@ const confirmLead = async (req, res, next) => {
                 pendingAmount: lead.pendingAmount,
                 exactPickupLocation: lead.exactPickupLocation,
                 exactDropLocation: lead.exactDropLocation,
+                addressProofType: lead.addressProofType,
+                addressProof: lead.addressProof,
                 confirmEmailSent,
             },
         });
@@ -862,6 +867,8 @@ const verifyAdvancePayment = async (req, res, next) => {
                 pendingAmount: lead.pendingAmount,
                 exactPickupLocation: lead.exactPickupLocation,
                 exactDropLocation: lead.exactDropLocation,
+                addressProofType: lead.addressProofType,
+                addressProof: lead.addressProof,
                 confirmEmailSent,
             },
         });

@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone } from "lucide-react";
-import { BookingForm } from "@/components/booking/BookingForm";
+import { ContactForm } from "@/components/contact/ContactForm";
 import { PageHero } from "@/components/common/PageHero";
 import { breadcrumbJsonLd, createMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
@@ -33,10 +33,10 @@ export default function ContactPage() {
         <div className="container-site grid gap-8 lg:grid-cols-2">
           <div>
             <p className="text-sm font-semibold uppercase tracking-widest text-orange">Get in touch</p>
-            <h2 className="mt-2 text-2xl font-bold text-white md:text-3xl">Plan your journey</h2>
+            <h2 className="mt-2 text-2xl font-bold text-text-main md:text-3xl">Plan your journey</h2>
             <p className="mt-4 max-w-xl text-text-secondary">
-              Use the contact details below or share your trip requirements through the quote form.
-              Our team will help confirm availability, vehicle options and pricing.
+              Use the contact details below or send us a quick message. Our team will get back to
+              you with availability, vehicle options and pricing.
             </p>
 
             <div className="mt-8 space-y-4">
@@ -47,7 +47,7 @@ export default function ContactPage() {
                 <Phone className="h-6 w-6 text-orange" aria-hidden />
                 <span>
                   <span className="block text-sm text-text-secondary">Phone</span>
-                  <span className="font-semibold text-white">{siteConfig.phoneDisplay}</span>
+                  <span className="font-semibold text-text-main">{siteConfig.phoneDisplay}</span>
                 </span>
               </a>
               <a
@@ -57,21 +57,21 @@ export default function ContactPage() {
                 <Mail className="h-6 w-6 text-orange" aria-hidden />
                 <span>
                   <span className="block text-sm text-text-secondary">Email</span>
-                  <span className="font-semibold text-white">{siteConfig.email}</span>
+                  <span className="font-semibold text-text-main">{siteConfig.email}</span>
                 </span>
               </a>
               <div className="flex items-center gap-4 rounded-xl border border-border bg-bg-card p-5">
                 <MapPin className="h-6 w-6 text-orange" aria-hidden />
                 <span>
                   <span className="block text-sm text-text-secondary">Address</span>
-                  <span className="font-semibold text-white">{siteConfig.address}</span>
+                  <span className="font-semibold text-text-main">{siteConfig.address}</span>
                 </span>
               </div>
             </div>
           </div>
 
           <div>
-            <BookingForm />
+            <ContactForm />
           </div>
         </div>
       </section>

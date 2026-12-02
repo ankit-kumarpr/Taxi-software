@@ -14,7 +14,7 @@ export const siteConfig = {
   serviceArea: "All over India",
   travellers: "20,000+",
   rating: "4.8/5",
-  years: "5+",
+  years: "15+",
   social: {
     facebook: "https://www.facebook.com/truewaytaxi",
     instagram: "https://www.instagram.com/truewaytaxi",

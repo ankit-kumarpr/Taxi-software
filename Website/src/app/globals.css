@@ -1,53 +1,54 @@
 @import "tailwindcss";
 
+/* Soft ice / off-white site theme — no black surfaces */
 :root {
-  --bg-main: #0a0a0b;
-  --bg-secondary: #111827;
-  --bg-card: #161b22;
+  --bg-main: #f4f7fb;
+  --bg-secondary: #eef3fa;
+  --bg-card: #ffffff;
   --orange: #e11d2e;
   --orange-secondary: #ff2d3f;
   --blue: #2563eb;
   --blue-dark: #1d4ed8;
-  --text-main: #ffffff;
-  --text-secondary: #c5cee0;
-  --border: #2a3344;
+  --text-main: #0f2744;
+  --text-secondary: #5a6f8a;
+  --border: #d7e3f4;
   --input-bg: #f7f9fc;
 }
 
 @theme inline {
-  --color-bg-main: #0a0a0b;
-  --color-bg-secondary: #111827;
-  --color-bg-card: #161b22;
+  --color-bg-main: #f4f7fb;
+  --color-bg-secondary: #eef3fa;
+  --color-bg-card: #ffffff;
   --color-orange: #e11d2e;
   --color-orange-secondary: #ff2d3f;
   --color-blue: #2563eb;
   --color-blue-dark: #1d4ed8;
-  --color-text-main: #ffffff;
-  --color-text-secondary: #c5cee0;
-  --color-border: #2a3344;
+  --color-text-main: #0f2744;
+  --color-text-secondary: #5a6f8a;
+  --color-border: #d7e3f4;
   --color-input-bg: #f7f9fc;
   --font-sans: var(--font-display);
   --font-display: var(--font-display);
 }
 
-/* Hard fallbacks — ensure dark surfaces always paint even if @theme fails */
+/* Hard fallbacks — ensure surfaces paint even if @theme fails */
 .bg-bg-main {
-  background-color: #0a0a0b !important;
+  background-color: #f4f7fb !important;
 }
 .bg-bg-secondary {
-  background-color: #111827 !important;
+  background-color: #eef3fa !important;
 }
 .bg-bg-card {
-  background-color: #161b22 !important;
+  background-color: #ffffff !important;
 }
 .text-text-main {
-  color: #ffffff !important;
+  color: #0f2744 !important;
 }
 .text-text-secondary {
-  color: #c5cee0 !important;
+  color: #5a6f8a !important;
 }
 .border-border {
-  border-color: #2a3344 !important;
+  border-color: #d7e3f4 !important;
 }
 .text-orange {
   color: #e11d2e !important;
@@ -89,15 +90,15 @@ html {
 }
 
 body {
-  background-color: #0a0a0b !important;
-  color: #ffffff;
+  background-color: #f4f7fb !important;
+  color: #0f2744;
   font-family: var(--font-display), "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: color-mix(in srgb, #2563eb 45%, transparent);
-  color: #ffffff;
+  background: color-mix(in srgb, #2563eb 35%, transparent);
+  color: #0f2744;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -130,11 +131,11 @@ body {
   }
 }
 
-/* CMS article body */
+/* CMS article body — light theme */
 .blog-content {
   width: 100%;
   max-width: 42rem;
-  color: #d5dbe8;
+  color: #5a6f8a;
   font-size: 1.0125rem;
   line-height: 1.85;
   overflow-wrap: break-word;
@@ -150,7 +151,7 @@ body {
 .blog-content h2,
 .blog-content h3,
 .blog-content h4 {
-  color: #fff;
+  color: #0f2744;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.3;
@@ -165,7 +166,7 @@ body {
 .blog-content h2 {
   font-size: 1.25rem;
   padding-bottom: 0.35rem;
-  border-bottom: 1px solid #2a3344;
+  border-bottom: 1px solid #d7e3f4;
 }
 
 .blog-content h3 {
@@ -174,7 +175,7 @@ body {
 
 .blog-content h4 {
   font-size: 1.02rem;
-  color: #f3f4f6;
+  color: #123056;
 }
 
 .blog-content p {
@@ -227,12 +228,12 @@ body {
   margin: 1.25rem 0;
   border-left: 3px solid #e11d2e;
   padding: 0.35rem 0 0.35rem 1rem;
-  color: #c5cee0;
+  color: #5a6f8a;
   font-style: italic;
 }
 
 .blog-content strong {
-  color: #fff;
+  color: #0f2744;
   font-weight: 700;
 }
 
@@ -255,11 +256,19 @@ body {
   border-radius: 0.5rem;
   border: 1px solid #dbe4f0;
   background: #f7f9fc;
-  padding: 0.7rem 0.85rem;
-  font-size: 0.875rem;
+  padding: 0.55rem 0.65rem;
+  font-size: 0.8125rem;
   color: #0a0a0b;
   outline: none;
+  min-width: 0;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .input-field {
+    padding: 0.7rem 0.85rem;
+    font-size: 0.875rem;
+  }
 }
 
 .input-field:focus {
@@ -294,16 +303,17 @@ body {
   justify-content: center;
   gap: 0.5rem;
   border: 1.5px solid #2563eb;
-  color: #ffffff;
+  color: #0f2744;
   font-weight: 600;
   border-radius: 9999px;
   padding: 0.65rem 1.35rem;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-outline-orange:hover {
   background: #2563eb;
   border-color: #2563eb;
+  color: #ffffff;
 }
 
 .brand-gradient {
@@ -322,6 +332,26 @@ body {
 .preloader-bar {
   width: 45%;
   animation: preloader-slide 1s ease-in-out infinite;
+}
+
+@keyframes fab-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.fab-bounce {
+  animation: fab-bounce 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab-bounce {
+    animation: none;
+  }
 }
 
 /* White booking card — readable dark content */

@@ -11,8 +11,9 @@ const leadUploadRoot = path.join(__dirname, "..", "uploads", "leads");
 const blogUploadRoot = path.join(__dirname, "..", "uploads", "blogs");
 const serviceUploadRoot = path.join(__dirname, "..", "uploads", "services");
 const packageUploadRoot = path.join(__dirname, "..", "uploads", "packages");
+const vehicleCategoryUploadRoot = path.join(__dirname, "..", "uploads", "vehicle-categories");
 
-[vendorUploadRoot, driverUploadRoot, vehicleUploadRoot, companyUploadRoot, employeeUploadRoot, leadUploadRoot, blogUploadRoot, serviceUploadRoot, packageUploadRoot].forEach((dir) => {
+[vendorUploadRoot, driverUploadRoot, vehicleUploadRoot, companyUploadRoot, employeeUploadRoot, leadUploadRoot, blogUploadRoot, serviceUploadRoot, packageUploadRoot, vehicleCategoryUploadRoot].forEach((dir) => {
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
 });
 
@@ -181,6 +182,11 @@ const receivePackageMedia = wrapUpload(packageUpload, [
     { name: "mainImage", maxCount: 1 },
     { name: "otherImages", maxCount: 12 },
 ]);
+const vehicleCategoryUpload = makeBlogUploader(vehicleCategoryUploadRoot);
+const receiveVehicleCategoryMedia = wrapUpload(vehicleCategoryUpload, [
+    { name: "image", maxCount: 1 },
+    { name: "mainImage", maxCount: 1 },
+]);
 
 const toDocumentMeta = (file, folder = "vendors") => {
     if (!file) return null;
@@ -205,6 +211,7 @@ const removeLocalFile = (doc) => {
     else if (doc.url.includes("/blogs/")) folder = blogUploadRoot;
     else if (doc.url.includes("/services/")) folder = serviceUploadRoot;
     else if (doc.url.includes("/packages/")) folder = packageUploadRoot;
+    else if (doc.url.includes("/vehicle-categories/")) folder = vehicleCategoryUploadRoot;
     fs.promises.unlink(path.join(folder, filename)).catch(() => {});
 };
 
@@ -218,6 +225,7 @@ module.exports = {
     receiveBlogMedia,
     receiveServiceMedia,
     receivePackageMedia,
+    receiveVehicleCategoryMedia,
     toDocumentMeta,
     removeLocalFile,
 };

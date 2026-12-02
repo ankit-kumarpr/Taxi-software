@@ -39,7 +39,7 @@ export function CardCtaActions({
         <Link
           href={learnMoreHref}
           className={cn(
-            "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border border-white/15 bg-white/5 font-semibold text-white transition hover:border-orange/50 hover:bg-orange/10 hover:text-orange",
+            "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border border-white/15 bg-white/5 font-semibold text-text-main transition hover:border-orange/50 hover:bg-orange/10 hover:text-orange",
             compact ? "rounded-lg px-3 py-2 text-xs" : "rounded-xl px-3.5 py-2.5 text-sm",
             fullWidth && "flex-1"
           )}
@@ -51,7 +51,7 @@ export function CardCtaActions({
           type="button"
           onClick={() => setOpen(true)}
           className={cn(
-            "inline-flex shrink-0 items-center justify-center whitespace-nowrap bg-orange font-bold text-white transition hover:bg-orange-secondary",
+            "inline-flex shrink-0 items-center justify-center whitespace-nowrap bg-orange font-bold text-text-main transition hover:bg-orange-secondary",
             compact ? "rounded-lg px-3 py-2 text-xs" : "rounded-xl px-3.5 py-2.5 text-sm",
             fullWidth && "flex-1"
           )}

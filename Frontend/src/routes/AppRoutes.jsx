@@ -16,6 +16,9 @@ import { DriverForm } from "../pages/drivers/DriverForm";
 import { DriverView } from "../pages/drivers/DriverView";
 import { DriverTrips } from "../pages/drivers/DriverTrips";
 import { CarTypes } from "../pages/cars/CarTypes";
+import { WebsiteVehicleCategories } from "../pages/website/VehicleCategories";
+import { VehicleCategoryForm } from "../pages/website/VehicleCategoryForm";
+import { VehicleCategoryView } from "../pages/website/VehicleCategoryView";
 import { Vehicles } from "../pages/vehicles/Vehicles";
 import { VehicleForm } from "../pages/vehicles/VehicleForm";
 import { VehicleView } from "../pages/vehicles/VehicleView";
@@ -26,6 +29,8 @@ import { LeadForm } from "../pages/leads/LeadForm";
 import { LeadView } from "../pages/leads/LeadView";
 import { RepeatCustomers } from "../pages/leads/RepeatCustomers";
 import { CancelledBookings } from "../pages/leads/CancelledBookings";
+import { Customers } from "../pages/customers/Customers";
+import { CustomerView } from "../pages/customers/CustomerView";
 import { FollowUpForm } from "../pages/leads/FollowUpForm";
 import { QuotationForm } from "../pages/leads/QuotationForm";
 import { CompanyProfile } from "../pages/settings/CompanyProfile";
@@ -142,6 +147,10 @@ export const AppRoutes = () => {
         <Route path="website/packages/create" element={<AdminRoute permission={["packages.create", "packages.manage"]}><PackageForm /></AdminRoute>} />
         <Route path="website/packages/:id/edit" element={<AdminRoute permission={["packages.edit", "packages.manage"]}><PackageForm /></AdminRoute>} />
         <Route path="website/packages/:id" element={<AdminRoute permission={["packages.view", "packages.manage"]}><PackageView /></AdminRoute>} />
+        <Route path="website/vehicle-categories" element={<AdminRoute permission={["vehicle_categories.view", "vehicle_categories.manage"]}><WebsiteVehicleCategories /></AdminRoute>} />
+        <Route path="website/vehicle-categories/create" element={<AdminRoute permission={["vehicle_categories.create", "vehicle_categories.manage"]}><VehicleCategoryForm /></AdminRoute>} />
+        <Route path="website/vehicle-categories/:id/edit" element={<AdminRoute permission={["vehicle_categories.edit", "vehicle_categories.manage"]}><VehicleCategoryForm /></AdminRoute>} />
+        <Route path="website/vehicle-categories/:id" element={<AdminRoute permission={["vehicle_categories.view", "vehicle_categories.manage"]}><VehicleCategoryView /></AdminRoute>} />
         <Route path="accounts" element={<AdminRoute><Accounts /></AdminRoute>} />
         <Route path="accounts/trips" element={<AdminRoute><AccountsTrips /></AdminRoute>} />
         <Route path="accounts/payments" element={<AdminRoute><AccountsPayments /></AdminRoute>} />
@@ -149,6 +158,9 @@ export const AppRoutes = () => {
         <Route path="accounts/vendor-payouts" element={<AdminRoute><AccountsPayouts /></AdminRoute>} />
         <Route path="live-bids" element={<AdminRoute permission="bids.view"><AdminLiveBids /></AdminRoute>} />
         <Route path="live-bids/status/:status" element={<AdminRoute permission="bids.view"><AdminLiveBids /></AdminRoute>} />
+        <Route path="customers" element={<AdminRoute permission="customers.view"><Customers /></AdminRoute>} />
+        <Route path="customers/type/:type" element={<AdminRoute permission="customers.view"><Customers /></AdminRoute>} />
+        <Route path="customers/:id" element={<AdminRoute permission="customers.view"><CustomerView /></AdminRoute>} />
         <Route path="leads" element={<AdminRoute permission="leads.view"><Leads /></AdminRoute>} />
         <Route path="leads/status/:status" element={<AdminRoute permission="leads.view"><Leads /></AdminRoute>} />
         <Route path="leads/repeat-customers" element={<AdminRoute permission="leads.view"><RepeatCustomers /></AdminRoute>} />

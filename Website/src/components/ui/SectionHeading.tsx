@@ -23,7 +23,7 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="text-2xl font-bold tracking-tight text-white md:text-3xl lg:text-4xl">
+      <h2 className="text-2xl font-bold tracking-tight text-text-main md:text-3xl lg:text-4xl">
         {title}
       </h2>
       {description ? (

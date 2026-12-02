@@ -30,7 +30,7 @@ export default async function ServicesPage() {
           {services.length === 0 ? (
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-bg-card px-6 py-20 text-center">
               <Layers className="mb-3 h-10 w-10 text-text-secondary/50" aria-hidden />
-              <p className="text-lg font-semibold text-white">No services published yet</p>
+              <p className="text-lg font-semibold text-text-main">No services published yet</p>
               <p className="mt-2 max-w-md text-sm text-text-secondary">
                 Published services from the CRM will appear here automatically.
               </p>

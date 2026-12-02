@@ -40,7 +40,7 @@ export function WhyChooseUs() {
             <Reveal key={point.title} delay={i * 0.05}>
               <div className="h-full rounded-2xl border border-border bg-bg-card p-5">
                 <point.icon className="h-6 w-6 text-orange" />
-                <h3 className="mt-4 text-lg font-bold text-white">{point.title}</h3>
+                <h3 className="mt-4 text-lg font-bold text-text-main">{point.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-text-secondary">{point.text}</p>
               </div>
             </Reveal>

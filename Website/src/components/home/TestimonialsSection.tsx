@@ -22,7 +22,7 @@ export function TestimonialsSection() {
                   “{item.quote}”
                 </blockquote>
                 <figcaption className="mt-4 border-t border-border pt-3">
-                  <p className="font-semibold text-white">{item.name}</p>
+                  <p className="font-semibold text-text-main">{item.name}</p>
                   <p className="text-xs text-text-secondary">{item.trip}</p>
                 </figcaption>
               </figure>

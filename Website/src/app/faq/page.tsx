@@ -38,7 +38,7 @@ export default function FaqPage() {
               key={faq.id}
               className="group rounded-xl border border-border bg-bg-card p-5 open:border-orange/50"
             >
-              <summary className="cursor-pointer list-none pr-6 font-semibold text-white marker:hidden">
+              <summary className="cursor-pointer list-none pr-6 font-semibold text-text-main marker:hidden">
                 <span className="text-orange">{faq.category ? `${faq.category} · ` : ""}</span>
                 {faq.question}
               </summary>

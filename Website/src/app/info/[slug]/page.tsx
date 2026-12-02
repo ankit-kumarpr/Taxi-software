@@ -67,7 +67,7 @@ export default async function InfoDetailPage({ params }: InfoDetailPageProps) {
             {page.sections.map((section, index) => (
               <section key={section.heading} className="rounded-2xl border border-border bg-bg-card p-6">
                 <p className="text-sm font-semibold text-orange">0{index + 1}</p>
-                <h2 className="mt-2 text-xl font-bold text-white">{section.heading}</h2>
+                <h2 className="mt-2 text-xl font-bold text-text-main">{section.heading}</h2>
                 <p className="mt-3 leading-7 text-text-secondary">{section.body}</p>
               </section>
             ))}

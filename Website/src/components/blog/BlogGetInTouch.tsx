@@ -34,7 +34,7 @@ export function BlogGetInTouch() {
   return (
     <aside className="w-full rounded-2xl border border-border bg-bg-card p-5 lg:sticky lg:top-28">
       <p className="text-xs font-semibold uppercase tracking-widest text-orange">Get in touch</p>
-      <h2 className="mt-2 text-xl font-bold text-white">Plan your journey</h2>
+      <h2 className="mt-2 text-xl font-bold text-text-main">Plan your journey</h2>
       <p className="mt-2 text-sm leading-6 text-text-secondary">
         Call, message or email us for local, airport and outstation taxi quotes.
       </p>
@@ -42,27 +42,27 @@ export function BlogGetInTouch() {
       <div className="mt-5 space-y-3">
         <a
           href={`tel:${siteConfig.phoneTel}`}
-          className="flex items-center gap-3 rounded-xl border border-border bg-black/20 p-3.5 transition-colors hover:border-orange"
+          className="flex items-center gap-3 rounded-xl border border-border bg-[#eef3fa] p-3.5 transition-colors hover:border-orange"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange/15 text-orange">
             <Phone className="h-4 w-4" aria-hidden />
           </span>
           <span>
             <span className="block text-xs text-text-secondary">Phone</span>
-            <span className="text-sm font-semibold text-white">{siteConfig.phoneDisplay}</span>
+            <span className="text-sm font-semibold text-text-main">{siteConfig.phoneDisplay}</span>
           </span>
         </a>
 
         <a
           href={`mailto:${siteConfig.email}`}
-          className="flex items-center gap-3 rounded-xl border border-border bg-black/20 p-3.5 transition-colors hover:border-orange"
+          className="flex items-center gap-3 rounded-xl border border-border bg-[#eef3fa] p-3.5 transition-colors hover:border-orange"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange/15 text-orange">
             <Mail className="h-4 w-4" aria-hidden />
           </span>
           <span>
             <span className="block text-xs text-text-secondary">Email</span>
-            <span className="text-sm font-semibold text-white break-all">{siteConfig.email}</span>
+            <span className="text-sm font-semibold text-text-main break-all">{siteConfig.email}</span>
           </span>
         </a>
 
@@ -70,14 +70,14 @@ export function BlogGetInTouch() {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-3 rounded-xl border border-border bg-black/20 p-3.5 transition-colors hover:border-orange"
+          className="flex items-center gap-3 rounded-xl border border-border bg-[#eef3fa] p-3.5 transition-colors hover:border-orange"
         >
           <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange/15 text-orange">
             <MessageCircle className="h-4 w-4" aria-hidden />
           </span>
           <span>
             <span className="block text-xs text-text-secondary">WhatsApp</span>
-            <span className="text-sm font-semibold text-white">{siteConfig.phoneDisplay}</span>
+            <span className="text-sm font-semibold text-text-main">{siteConfig.phoneDisplay}</span>
           </span>
         </a>
       </div>

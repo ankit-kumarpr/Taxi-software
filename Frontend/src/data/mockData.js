@@ -278,6 +278,35 @@ export const navigationData = [
         ],
       },
       {
+        name: "Customers",
+        href: "/dashboard/customers",
+        icon: Users,
+        allowedRoles: ["ADMIN"],
+        permissionsNeeded: ["customers.view"],
+        children: [
+          {
+            name: "All Customers",
+            href: "/dashboard/customers",
+            exact: true,
+          },
+          {
+            name: "Unverified",
+            href: "/dashboard/customers/type/UNVERIFIED",
+            exact: true,
+          },
+          {
+            name: "Verified",
+            href: "/dashboard/customers/type/VERIFIED",
+            exact: true,
+          },
+          {
+            name: "B2B",
+            href: "/dashboard/customers/type/B2B",
+            exact: true,
+          },
+        ],
+      },
+      {
         name: "Live Bids",
         href: "/dashboard/live-bids",
         icon: Gavel,
@@ -317,6 +346,8 @@ export const navigationData = [
           "services.manage",
           "packages.view",
           "packages.manage",
+          "vehicle_categories.view",
+          "vehicle_categories.manage",
         ],
         children: [
           {
@@ -339,6 +370,13 @@ export const navigationData = [
             icon: Gift,
             exact: true,
             permissionsNeeded: ["packages.view", "packages.manage"],
+          },
+          {
+            name: "Vehicle Categories",
+            href: "/dashboard/website/vehicle-categories",
+            icon: Car,
+            exact: true,
+            permissionsNeeded: ["vehicle_categories.view", "vehicle_categories.manage"],
           },
         ],
       },

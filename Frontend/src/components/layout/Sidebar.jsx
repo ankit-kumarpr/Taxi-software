@@ -23,6 +23,7 @@ function isChildActive(child, pathname) {
   if (
     child.exact ||
     child.href === "/dashboard/leads" ||
+    child.href === "/dashboard/customers" ||
     child.href === "/dashboard/vendors" ||
     child.href === "/dashboard/accounts" ||
     child.href === "/dashboard/live-bids"

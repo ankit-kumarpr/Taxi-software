@@ -16,14 +16,14 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
 
   return (
     <section className="rounded-2xl border border-border bg-bg-card p-5 md:p-6">
-      <h2 className="text-xl font-bold text-white">Frequently asked questions</h2>
+      <h2 className="text-xl font-bold text-text-main">Frequently asked questions</h2>
       <div className="mt-4 divide-y divide-border rounded-xl border border-border overflow-hidden">
         {items.map((faq, index) => {
           const open = openIndex === index;
           const panelId = `faq-panel-${index}`;
           const buttonId = `faq-button-${index}`;
           return (
-            <div key={`${faq.question}-${index}`} className="bg-black/20">
+            <div key={`${faq.question}-${index}`} className="bg-[#eef3fa]">
               <button
                 type="button"
                 id={buttonId}
@@ -32,7 +32,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 onClick={() => setOpenIndex(open ? null : index)}
                 className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors hover:bg-white/5"
               >
-                <span className="text-sm font-semibold text-white md:text-base">{faq.question}</span>
+                <span className="text-sm font-semibold text-text-main md:text-base">{faq.question}</span>
                 <ChevronDown
                   className={cn(
                     "h-4 w-4 shrink-0 text-orange transition-transform duration-200",

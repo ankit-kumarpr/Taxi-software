@@ -100,7 +100,8 @@ export function FloatingActions() {
 
   return (
     <>
-      <div className="fixed left-0 top-1/2 z-50 flex -translate-y-1/2 flex-col gap-2">
+      {/* Desktop: pehle jaisi left/right side tabs */}
+      <div className="fixed left-0 top-1/2 z-50 hidden -translate-y-1/2 flex-col gap-2 md:flex">
         <SideTab label="Call" href={`tel:${siteConfig.phoneTel}`} className="bg-[#2563eb]">
           <Phone className="h-5 w-5" />
         </SideTab>
@@ -124,7 +125,7 @@ export function FloatingActions() {
         </SideTab>
       </div>
 
-      <div className="fixed right-0 top-1/2 z-50 flex -translate-y-1/2 flex-col gap-2">
+      <div className="fixed right-0 top-1/2 z-50 hidden -translate-y-1/2 flex-col gap-2 md:flex">
         <SideTab
           label="Facebook"
           side="right"
@@ -158,6 +159,18 @@ export function FloatingActions() {
           <YoutubeIcon className="h-5 w-5" />
         </SideTab>
       </div>
+
+      {/* Phone: sirf WhatsApp, bottom-left bounce */}
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+        title="WhatsApp"
+        className="fab-bounce fixed bottom-5 left-4 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:brightness-110 md:hidden"
+      >
+        <WhatsAppIcon className="h-6 w-6" />
+      </a>
 
       <EnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />
     </>

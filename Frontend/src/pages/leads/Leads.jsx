@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Plus, Search, Edit2, Trash2, Eye, PhoneCall, Filter, Repeat2, Ban } from "lucide-react";
+import { Plus, Search, Edit2, Trash2, Eye, PhoneCall, Filter, Repeat2, Ban, UserPlus, User } from "lucide-react";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
 import { Modal } from "../../components/ui/Modal";
@@ -20,6 +20,7 @@ import {
 } from "../../services/leadService";
 import { tripTypeService } from "../../services/tripTypeService";
 import { carTypeService } from "../../services/carTypeService";
+import { customerService } from "../../services/customerService";
 import { useLeadCounts } from "../../context/LeadCountsContext";
 import { Can } from "../../components/auth/Can";
 import { cn } from "../../utils/cn";
@@ -86,6 +87,7 @@ export function Leads() {
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [showMoreFilters, setShowMoreFilters] = useState(false);
+  const [convertingId, setConvertingId] = useState("");
   const [cancelRow, setCancelRow] = useState(null);
   const [cancelReason, setCancelReason] = useState("");
   const [cancelling, setCancelling] = useState(false);
@@ -219,6 +221,21 @@ export function Leads() {
       refreshCounts();
     } catch (error) {
       toast.error(error.response?.data?.message || "Failed to delete lead");
+    }
+  };
+
+  const handleConvertToCustomer = async (row) => {
+    try {
+      setConvertingId(row._id);
+      const res = await customerService.createFromLead(row._id);
+      toast.success(res.data.message || "Converted to customer");
+      await fetchList();
+      const type = res.data.data?.type || "UNVERIFIED";
+      navigate(`/dashboard/customers/type/${type}`);
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Could not convert to customer");
+    } finally {
+      setConvertingId("");
     }
   };
 
@@ -561,6 +578,27 @@ export function Leads() {
                     </td>
                     <td className="px-3 py-2.5">
                       <div className="flex items-center justify-end gap-1">
+                        <Can permission="customers.create">
+                          {row.customerId?._id || row.customerId ? (
+                            <Link
+                              to={`/dashboard/customers/${row.customerId._id || row.customerId}`}
+                            >
+                              <Button variant="ghost" size="icon" title="View customer">
+                                <User className="h-4 w-4 text-indigo-600" />
+                              </Button>
+                            </Link>
+                          ) : (
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              title="Convert to customer"
+                              disabled={convertingId === row._id}
+                              onClick={() => handleConvertToCustomer(row)}
+                            >
+                              <UserPlus className="h-4 w-4 text-indigo-600" />
+                            </Button>
+                          )}
+                        </Can>
                         <Can permission="leads.followups">
                           <Link to={`/dashboard/leads/${row._id}/follow-ups/create`}>
                             <Button variant="ghost" size="icon" title="Add Follow-up">

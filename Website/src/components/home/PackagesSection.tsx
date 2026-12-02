@@ -51,7 +51,7 @@ export async function PackagesSection() {
                       </p>
                     ) : null}
                     <Link href={`/tour-packages/${pkg.slug}`}>
-                      <h3 className="mt-1 text-xl font-bold text-white group-hover:text-orange">
+                      <h3 className="mt-1 text-xl font-bold text-text-main group-hover:text-orange">
                         {pkg.title}
                       </h3>
                     </Link>
