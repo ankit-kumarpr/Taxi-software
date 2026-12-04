@@ -1,12 +1,18 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { BadgeCheck, Phone, Send, ShieldCheck, Zap } from "lucide-react";
+import { CalendarDays, Clock, HandCoins, Send, ShieldCheck } from "lucide-react";
 import { apiGet, apiPost } from "@/lib/api";
 import { siteConfig } from "@/lib/site";
-import { quoteFormSchema, toLeadPickupTime, type QuoteFormValues } from "./schema";
+import {
+  COUNTRY_CODES,
+  quoteFormSchema,
+  toFullMobileNumber,
+  toLeadPickupTime,
+  type QuoteFormValues,
+} from "./schema";
 
 type OptionRow = { _id: string; name: string; durationType?: string };
 
@@ -20,6 +26,64 @@ type InquiryCreateResponse = {
   message?: string;
   data?: { leadId?: string };
 };
+
+/** 12-hour pickup slots with AM/PM (15-min steps) */
+const PICKUP_TIME_OPTIONS = Array.from({ length: 96 }, (_, i) => {
+  const totalMinutes = i * 15;
+  let hour = Math.floor(totalMinutes / 60);
+  const minute = String(totalMinutes % 60).padStart(2, "0");
+  const period = hour >= 12 ? "PM" : "AM";
+  hour = hour % 12 || 12;
+  return `${hour}:${minute} ${period}`;
+});
+
+function openDatePicker(input: HTMLInputElement | null) {
+  if (!input) return;
+  try {
+    if (typeof input.showPicker === "function") {
+      input.showPicker();
+      return;
+    }
+  } catch {
+    // Some browsers throw if showPicker is called outside a direct gesture.
+  }
+  input.focus();
+  input.click();
+}
+
+function DateInput({
+  registration,
+  min,
+}: {
+  registration: UseFormRegisterReturn;
+  min?: string;
+}) {
+  const { ref, ...rest } = registration;
+
+  return (
+    <div className="relative">
+      <input
+        type="date"
+        className="input-field date-input pr-9"
+        min={min}
+        {...rest}
+        ref={ref}
+        onClick={(e) => openDatePicker(e.currentTarget)}
+      />
+      <button
+        type="button"
+        className="absolute right-1.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-md text-[#64748b] hover:bg-[#e8eef7] hover:text-[#0f2744]"
+        aria-label="Open calendar"
+        onClick={(e) => {
+          const input = e.currentTarget.parentElement?.querySelector("input");
+          openDatePicker(input instanceof HTMLInputElement ? input : null);
+        }}
+      >
+        <CalendarDays className="h-4 w-4" />
+      </button>
+    </div>
+  );
+}
 
 export function BookingForm({
   compact = false,
@@ -44,6 +108,7 @@ export function BookingForm({
     resolver: zodResolver(quoteFormSchema),
     defaultValues: {
       customerName: "",
+      countryCode: "+91",
       mobileNumber: "",
       email: "",
       pickupLocation: "",
@@ -91,9 +156,11 @@ export function BookingForm({
       return;
     }
 
+    const fullMobile = toFullMobileNumber(values.countryCode, values.mobileNumber);
+
     const payload = {
       customerName: values.customerName.trim(),
-      mobileNumber: values.mobileNumber.trim(),
+      mobileNumber: fullMobile,
       email: values.email?.trim() || undefined,
       pickupLocation: values.pickupLocation.trim(),
       dropLocation: values.dropLocation.trim(),
@@ -117,13 +184,13 @@ export function BookingForm({
     setSuccessMessage(
       `Thank you, ${values.customerName.trim()}!${
         leadId ? ` Inquiry ${leadId} received.` : ""
-      } Our team will contact you shortly on ${values.mobileNumber.trim()}.`
+      } Our team will contact you shortly on ${fullMobile}.`
     );
     reset();
   };
 
   return (
-    <div className="booking-card relative overflow-hidden rounded-2xl bg-white shadow-[0_0_50px_rgba(37,99,235,0.25)] ring-1 ring-blue/30">
+    <div className="booking-card relative overflow-visible rounded-2xl bg-white shadow-[0_0_50px_rgba(37,99,235,0.25)] ring-1 ring-blue/30">
       <div
         className={`brand-gradient flex items-center justify-between gap-3 px-3 py-2.5 sm:px-5 sm:py-3 ${
           compact ? "px-3 py-2" : ""
@@ -155,7 +222,6 @@ export function BookingForm({
       >
         <input type="hidden" name="leadSource" value="WEBSITE" readOnly />
 
-        {/* Always 2 inputs per row (including phone) */}
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
           <Field label="Name" required error={errors.customerName?.message} compact={compact}>
             <input
@@ -166,16 +232,6 @@ export function BookingForm({
               {...register("customerName")}
             />
           </Field>
-          <Field label="Mobile" required error={errors.mobileNumber?.message} compact={compact}>
-            <input
-              type="tel"
-              className="input-field"
-              placeholder="10-digit mobile"
-              autoComplete="tel"
-              {...register("mobileNumber")}
-            />
-          </Field>
-
           <Field label="Email" error={errors.email?.message} compact={compact}>
             <input
               type="email"
@@ -185,9 +241,71 @@ export function BookingForm({
               {...register("email")}
             />
           </Field>
-          <Field label="Pickup Time" required error={errors.pickupTime?.message} compact={compact}>
-            <input type="time" className="input-field" {...register("pickupTime")} />
+
+          <Field
+            label="Mobile"
+            required
+            error={errors.countryCode?.message || errors.mobileNumber?.message}
+            compact={compact}
+            className="col-span-2"
+          >
+            <div className="flex w-full items-stretch gap-1.5">
+              <select
+                className="input-field !w-[3.5rem] shrink-0 grow-0 basis-[3.5rem] px-0.5 text-center text-xs sm:!w-[3.75rem] sm:basis-[3.75rem] sm:text-sm"
+                aria-label="Country code"
+                {...register("countryCode")}
+              >
+                {COUNTRY_CODES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.code}
+                  </option>
+                ))}
+              </select>
+              <input
+                type="tel"
+                className="input-field !w-auto min-w-0 flex-1 basis-0"
+                placeholder="Mobile number"
+                autoComplete="tel-national"
+                inputMode="numeric"
+                {...register("mobileNumber")}
+              />
+            </div>
           </Field>
+
+          <Field label="Travel Date" required error={errors.travelDate?.message} compact={compact}>
+            <DateInput registration={register("travelDate")} />
+          </Field>
+          <Field label="Pickup Time" required error={errors.pickupTime?.message} compact={compact}>
+            <div className="relative">
+              <select className="input-field appearance-none pr-9" {...register("pickupTime")}>
+                <option value="">Select time</option>
+                {PICKUP_TIME_OPTIONS.map((opt) => (
+                  <option key={opt} value={opt}>
+                    {opt}
+                  </option>
+                ))}
+              </select>
+              <Clock
+                className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94a3b8]"
+                aria-hidden
+              />
+            </div>
+          </Field>
+
+          {isMultiDay ? (
+            <Field
+              label="End Date"
+              required
+              error={errors.endDate?.message}
+              compact={compact}
+              className="col-span-2"
+            >
+              <DateInput
+                registration={register("endDate")}
+                min={travelDate || undefined}
+              />
+            </Field>
+          ) : null}
 
           <Field label="Pickup" required error={errors.pickupLocation?.message} compact={compact}>
             <input
@@ -227,22 +345,6 @@ export function BookingForm({
               ))}
             </select>
           </Field>
-
-          <Field label="Travel Date" required error={errors.travelDate?.message} compact={compact}>
-            <input type="date" className="input-field" {...register("travelDate")} />
-          </Field>
-          {isMultiDay ? (
-            <Field label="End Date" required error={errors.endDate?.message} compact={compact}>
-              <input
-                type="date"
-                className="input-field"
-                min={travelDate || undefined}
-                {...register("endDate")}
-              />
-            </Field>
-          ) : (
-            <div className="hidden sm:block" aria-hidden />
-          )}
         </div>
 
         <button type="submit" className="btn-orange w-full" disabled={isSubmitting}>
@@ -268,9 +370,9 @@ export function BookingForm({
 
         <div className="grid grid-cols-3 gap-1.5 border-t border-[#e5e7eb] pt-2.5 sm:gap-2 sm:pt-3">
           {[
-            { icon: ShieldCheck, label: "No Hidden Charges" },
-            { icon: BadgeCheck, label: "Best Price Guarantee" },
-            { icon: Zap, label: "Instant Confirmation" },
+            { icon: ShieldCheck, label: "Verified Drivers" },
+            { icon: HandCoins, label: "Transparent Pricing" },
+            { icon: Clock, label: "24*7 Support" },
           ].map((item) => (
             <div key={item.label} className="flex flex-col items-center gap-0.5 text-center sm:gap-1">
               <item.icon className="h-3.5 w-3.5 text-[#e11d2e] sm:h-4 sm:w-4" />
@@ -280,14 +382,6 @@ export function BookingForm({
             </div>
           ))}
         </div>
-
-        <a
-          href={`tel:${siteConfig.phoneTel}`}
-          className="flex items-center justify-center gap-2 text-xs font-semibold text-blue sm:hidden"
-        >
-          <Phone className="h-3.5 w-3.5 text-orange" />
-          {siteConfig.phoneDisplay}
-        </a>
       </form>
     </div>
   );
@@ -309,7 +403,7 @@ function Field({
   children: ReactNode;
 }) {
   return (
-    <label className={`block min-w-0 ${className || ""}`}>
+    <div className={`block min-w-0 ${className || ""}`}>
       <span
         className={`booking-label mb-1 block text-[11px] font-semibold sm:mb-1.5 sm:text-xs ${
           compact ? "mb-0.5 text-[10px]" : ""
@@ -320,6 +414,6 @@ function Field({
       </span>
       {children}
       {error ? <span className="mt-0.5 block text-[10px] font-medium text-[#e11d2e] sm:text-xs">{error}</span> : null}
-    </label>
+    </div>
   );
 }

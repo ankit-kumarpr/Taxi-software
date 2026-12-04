@@ -1,12 +1,22 @@
 import { z } from "zod";
 
+export const COUNTRY_CODES = [
+  { code: "+91", label: "IN +91", dial: "91" },
+  { code: "+971", label: "AE +971", dial: "971" },
+  { code: "+977", label: "NP +977", dial: "977" },
+  { code: "+880", label: "BD +880", dial: "880" },
+  { code: "+94", label: "LK +94", dial: "94" },
+  { code: "+1", label: "US +1", dial: "1" },
+  { code: "+44", label: "UK +44", dial: "44" },
+] as const;
+
 export const quoteFormSchema = z
   .object({
     customerName: z.string().min(2, "Please enter your full name"),
+    countryCode: z.string().min(2, "Please select country code"),
     mobileNumber: z
       .string()
-      .min(10, "Please enter a valid 10-digit mobile number")
-      .regex(/^[0-9+\-\s()]{10,15}$/, "Please enter a valid mobile number"),
+      .regex(/^[0-9]{6,12}$/, "Please enter a valid mobile number"),
     email: z
       .string()
       .email("Please enter a valid email")
@@ -33,13 +43,33 @@ export const quoteFormSchema = z
 
 export type QuoteFormValues = z.infer<typeof quoteFormSchema>;
 
-/** Convert HTML time (24h) → lead-style "h:mm AM/PM" */
-export function toLeadPickupTime(time24: string) {
-  const match = /^(\d{1,2}):(\d{2})$/.exec(String(time24 || "").trim());
-  if (!match) return String(time24 || "").trim();
+/** Combine country code + local mobile → E.164 style (+9198...). */
+export function toFullMobileNumber(countryCode: string, mobileNumber: string) {
+  const dial = String(countryCode || "").replace(/\D/g, "");
+  const local = String(mobileNumber || "").replace(/\D/g, "");
+  if (!dial || !local) return "";
+  return `+${dial}${local}`;
+}
+
+/** Normalize pickup time to lead-style "h:mm AM/PM" (accepts 24h or already 12h). */
+export function toLeadPickupTime(value: string) {
+  const raw = String(value || "").trim();
+  if (!raw) return "";
+
+  const twelve = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(raw);
+  if (twelve) {
+    const hour = Number(twelve[1]);
+    const minute = twelve[2];
+    const period = twelve[3].toUpperCase();
+    if (!Number.isFinite(hour) || hour < 1 || hour > 12) return raw;
+    return `${hour}:${minute} ${period}`;
+  }
+
+  const match = /^(\d{1,2}):(\d{2})$/.exec(raw);
+  if (!match) return raw;
   let hour = Number(match[1]);
   const minute = match[2];
-  if (!Number.isFinite(hour) || hour < 0 || hour > 23) return String(time24).trim();
+  if (!Number.isFinite(hour) || hour < 0 || hour > 23) return raw;
   const period = hour >= 12 ? "PM" : "AM";
   hour = hour % 12 || 12;
   return `${hour}:${minute} ${period}`;

@@ -46,6 +46,16 @@ export function localBusinessJsonLd() {
     description: siteConfig.description,
     url: siteConfig.url,
     telephone: siteConfig.phoneTel,
+    email: siteConfig.email,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress:
+        "Trueway Taxis Pvt. Ltd., 153 2nd floor, Main karanpur road, EC Road",
+      addressLocality: siteConfig.addressLocality,
+      addressRegion: siteConfig.addressRegion,
+      postalCode: siteConfig.postalCode,
+      addressCountry: siteConfig.addressCountry,
+    },
     areaServed: {
       "@type": "Country",
       name: "India",

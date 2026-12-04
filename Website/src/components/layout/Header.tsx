@@ -157,6 +157,18 @@ export function Header({
         </nav>
 
         <div className="flex items-center gap-2">
+          {/* Phone / tablet: compact call chip */}
+          <a
+            href={`tel:${siteConfig.phoneTel}`}
+            className="inline-flex max-w-[11rem] items-center gap-1.5 rounded-full border border-[#2563eb]/25 bg-[#eff6ff] px-2.5 py-1.5 text-[11px] font-semibold text-[#1d4ed8] shadow-sm transition active:scale-[0.98] sm:hidden"
+            aria-label={`Call ${siteConfig.phoneDisplay}`}
+          >
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e11d2e] text-white">
+              <Phone className="h-3 w-3" aria-hidden />
+            </span>
+            <span className="truncate tracking-tight">{siteConfig.phoneDisplay}</span>
+          </a>
+          {/* Desktop */}
           <a
             href={`tel:${siteConfig.phoneTel}`}
             className="group hidden items-center gap-2 rounded-full border-2 border-[#2563eb] px-3 py-2 text-sm font-semibold text-[#2563eb] transition hover:bg-[#2563eb] hover:text-white sm:inline-flex lg:px-4"

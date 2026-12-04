@@ -16,6 +16,9 @@ const breadcrumbs = [
   { name: "Contact", path: "/contact" },
 ];
 
+const mapEmbedSrc =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3443.7522588896477!2d78.05055647469618!3d30.32956387478074!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3909294174d7231d%3A0xedfb39e212fcb04a!2sTrueway%20Taxis%20Pvt.%20Ltd.!5e0!3m2!1sen!2sin!4v1796388680083!5m2!1sen!2sin";
+
 export default function ContactPage() {
   return (
     <>
@@ -30,21 +33,54 @@ export default function ContactPage() {
       />
 
       <section className="section-pad bg-bg-main">
-        <div className="container-site grid gap-8 lg:grid-cols-2">
+        <div className="container-site space-y-10">
+          {/* 1. Map */}
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-orange">Get in touch</p>
-            <h2 className="mt-2 text-2xl font-bold text-text-main md:text-3xl">Plan your journey</h2>
-            <p className="mt-4 max-w-xl text-text-secondary">
-              Use the contact details below or send us a quick message. Our team will get back to
-              you with availability, vehicle options and pricing.
-            </p>
+            <p className="text-sm font-semibold uppercase tracking-widest text-orange">Find us</p>
+            <h2 className="mt-2 text-2xl font-bold text-text-main md:text-3xl">Service coverage map</h2>
+            <div className="mt-5 overflow-hidden rounded-2xl border border-border bg-bg-card shadow-sm">
+              <iframe
+                title="Trueway Taxis Pvt. Ltd. location map"
+                src={mapEmbedSrc}
+                className="h-64 w-full border-0 sm:h-80 md:h-[450px]"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+          </div>
 
-            <div className="mt-8 space-y-4">
+          {/* 2. Form */}
+          <div className="mx-auto w-full max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-widest text-orange">Get in touch</p>
+            <h2 className="mt-2 text-2xl font-bold text-text-main md:text-3xl">Send a message</h2>
+            <p className="mt-3 text-text-secondary">
+              Share your travel details and our team will get back with availability and pricing.
+            </p>
+            <div className="mt-6">
+              <ContactForm />
+            </div>
+          </div>
+
+          {/* 3. Address, Phone, Email */}
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-orange">Contact details</p>
+            <h2 className="mt-2 text-2xl font-bold text-text-main md:text-3xl">Reach us directly</h2>
+            <div className="mt-6 grid gap-4 sm:grid-cols-3">
+              <div className="flex items-start gap-4 rounded-xl border border-border bg-bg-card p-5">
+                <MapPin className="mt-0.5 h-6 w-6 shrink-0 text-orange" aria-hidden />
+                <span>
+                  <span className="block text-sm text-text-secondary">Address</span>
+                  <span className="font-semibold leading-snug text-text-main">
+                    {siteConfig.address}
+                  </span>
+                </span>
+              </div>
               <a
                 href={`tel:${siteConfig.phoneTel}`}
-                className="flex items-center gap-4 rounded-xl border border-border bg-bg-card p-5 transition-colors hover:border-orange"
+                className="flex items-start gap-4 rounded-xl border border-border bg-bg-card p-5 transition-colors hover:border-orange"
               >
-                <Phone className="h-6 w-6 text-orange" aria-hidden />
+                <Phone className="mt-0.5 h-6 w-6 shrink-0 text-orange" aria-hidden />
                 <span>
                   <span className="block text-sm text-text-secondary">Phone</span>
                   <span className="font-semibold text-text-main">{siteConfig.phoneDisplay}</span>
@@ -52,26 +88,15 @@ export default function ContactPage() {
               </a>
               <a
                 href={`mailto:${siteConfig.email}`}
-                className="flex items-center gap-4 rounded-xl border border-border bg-bg-card p-5 transition-colors hover:border-orange"
+                className="flex items-start gap-4 rounded-xl border border-border bg-bg-card p-5 transition-colors hover:border-orange"
               >
-                <Mail className="h-6 w-6 text-orange" aria-hidden />
+                <Mail className="mt-0.5 h-6 w-6 shrink-0 text-orange" aria-hidden />
                 <span>
                   <span className="block text-sm text-text-secondary">Email</span>
                   <span className="font-semibold text-text-main">{siteConfig.email}</span>
                 </span>
               </a>
-              <div className="flex items-center gap-4 rounded-xl border border-border bg-bg-card p-5">
-                <MapPin className="h-6 w-6 text-orange" aria-hidden />
-                <span>
-                  <span className="block text-sm text-text-secondary">Address</span>
-                  <span className="font-semibold text-text-main">{siteConfig.address}</span>
-                </span>
-              </div>
             </div>
-          </div>
-
-          <div>
-            <ContactForm />
           </div>
         </div>
       </section>

@@ -68,17 +68,26 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-bg-secondary">
-      <div className="container-site grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
-        <div>
+    <footer className="relative overflow-hidden border-t border-[#1a3a66]/40 bg-[#0c1f3a] text-white">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(37,99,235,0.22),transparent_50%),radial-gradient(ellipse_at_bottom_right,rgba(225,29,46,0.12),transparent_45%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue/50 to-transparent"
+      />
+
+      <div className="container-site relative grid gap-10 py-12 md:grid-cols-2 md:py-14 lg:grid-cols-4 lg:gap-8">
+        <div className="lg:pr-4">
           <BrandLogo imageClassName="h-12 sm:h-14" />
-          <p className="mt-4 text-sm leading-relaxed text-text-secondary">{siteConfig.tagline}</p>
-          <p className="mt-3 text-xs text-text-secondary/80">
-            Local, airport, outstation and tour cab service across major cities in India.
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/90">
+            Safe, reliable & comfortable cab service across India — local, airport, outstation
+            and tour rides in major cities.
           </p>
 
-          <div className="mt-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+          <div className="mt-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">
               Follow us
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2.5">
@@ -99,67 +108,74 @@ export function Footer() {
           </div>
         </div>
 
-        <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-blue">Services</h3>
-          <ul className="mt-4 space-y-2">
-            {footerLinks.services.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="text-sm text-text-secondary hover:text-orange">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <div className="grid grid-cols-2 gap-6 md:contents">
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white">Services</h3>
+            <ul className="mt-4 space-y-2.5">
+              {footerLinks.services.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/75 transition hover:text-orange"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white">Company</h3>
+            <ul className="mt-4 space-y-2.5">
+              {footerLinks.company.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/75 transition hover:text-orange"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-blue">Company</h3>
-          <ul className="mt-4 space-y-2">
-            {footerLinks.company.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="text-sm text-text-secondary hover:text-orange">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="text-sm font-bold uppercase tracking-wider text-blue">Contact</h3>
-          <ul className="mt-4 space-y-3 text-sm text-text-secondary">
-            <li className="flex items-start gap-2">
-              <Phone className="mt-0.5 h-4 w-4 text-orange" />
-              <a href={`tel:${siteConfig.phoneTel}`} className="hover:text-blue">
-                {siteConfig.phoneDisplay}
+          <h3 className="text-sm font-bold uppercase tracking-wider text-white">Contact</h3>
+          <ul className="mt-4 space-y-3.5">
+            <li>
+              <a
+                href={`tel:${siteConfig.phoneTel}`}
+                className="flex items-start gap-3 text-sm text-white/80 transition hover:text-white"
+              >
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-orange" aria-hidden />
+                <span>{siteConfig.phoneDisplay}</span>
               </a>
             </li>
-            <li className="flex items-start gap-2">
-              <Mail className="mt-0.5 h-4 w-4 text-orange" />
-              <a href={`mailto:${siteConfig.email}`} className="hover:text-blue">
-                {siteConfig.email}
+            <li>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="flex items-start gap-3 text-sm text-white/80 transition hover:text-white"
+              >
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-orange" aria-hidden />
+                <span className="break-all">{siteConfig.email}</span>
               </a>
             </li>
-            <li className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-4 w-4 text-orange" />
-              <span>{siteConfig.address}</span>
+            <li className="flex items-start gap-3 text-sm text-white/80">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange" aria-hidden />
+              <span className="min-w-0 leading-relaxed">{siteConfig.address}</span>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-border bg-[#e8eef7]">
-        <div className="container-site flex flex-col gap-3 py-5 text-xs text-text-secondary md:flex-row md:items-center md:justify-between">
+      <div className="relative border-t border-white/10 bg-[#09182e]/80">
+        <div className="container-site py-4 text-center text-xs text-white/50">
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <div className="flex flex-wrap gap-4">
-            {footerLinks.legal.map((link) => (
-              <Link key={link.href} href={link.href} className="hover:text-orange">
-                {link.label}
-              </Link>
-            ))}
-          </div>
         </div>
       </div>
     </footer>

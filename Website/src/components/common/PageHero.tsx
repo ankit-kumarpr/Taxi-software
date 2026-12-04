@@ -1,15 +1,15 @@
-import { Breadcrumbs, type Crumb } from "@/components/common/Breadcrumbs";
 import { cn } from "@/lib/utils";
 
 export function PageHero({
   title,
   description,
-  crumbs,
+  crumbs: _crumbs,
   compact = false,
 }: {
   title: string;
   description?: string;
-  crumbs: Crumb[];
+  /** Kept optional for call-site compatibility; UI breadcrumbs removed. */
+  crumbs?: { label: string; href?: string }[];
   /** Smaller title — better for long blog headings */
   compact?: boolean;
 }) {
@@ -21,9 +21,6 @@ export function PageHero({
       )}
     >
       <div className="container-site w-full">
-        <div className="w-full">
-          <Breadcrumbs items={crumbs} />
-        </div>
         <h1
           className={cn(
             "w-full font-bold tracking-tight text-text-main",

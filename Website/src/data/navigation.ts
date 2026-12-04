@@ -28,8 +28,6 @@ export const footerLinks = {
     { label: "Fleet", href: "/fleet" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
-  ],
-  legal: [
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms & Conditions", href: "/terms" },
   ],

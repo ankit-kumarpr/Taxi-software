@@ -94,9 +94,13 @@ const createWebsiteInquiry = async (req, res, next) => {
             return res.status(400).json({ success: false, message: "Mobile number is required" });
         }
         const mobileDigits = String(mobileNumber).replace(/\D/g, "");
-        if (mobileDigits.length < 10) {
-            return res.status(400).json({ success: false, message: "Enter a valid 10-digit mobile number" });
+        if (mobileDigits.length < 10 || mobileDigits.length > 15) {
+            return res.status(400).json({
+                success: false,
+                message: "Enter a valid mobile number with country code",
+            });
         }
+        const fullMobile = `+${mobileDigits}`;
         if (!pickupLocation?.trim()) {
             return res.status(400).json({ success: false, message: "Pickup location is required" });
         }
@@ -130,7 +134,7 @@ const createWebsiteInquiry = async (req, res, next) => {
         const lead = await Lead.create({
             leadId,
             customerName: String(customerName).trim(),
-            mobileNumber: mobileDigits.slice(-10),
+            mobileNumber: fullMobile,
             email: email?.trim() ? String(email).toLowerCase().trim() : null,
             leadSource: "WEBSITE",
             pickupLocation: String(pickupLocation).trim(),

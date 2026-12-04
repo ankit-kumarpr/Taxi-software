@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/common/Breadcrumbs";
 import { siteConfig } from "@/lib/site";
 
 export function AboutHero() {
@@ -26,10 +25,7 @@ export function AboutHero() {
       />
 
       <div className="container-site relative text-center">
-        <div className="flex justify-center">
-          <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
-        </div>
-        <p className="mt-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-orange">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-orange">
           About Us
         </p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-text-main sm:text-4xl lg:text-5xl">

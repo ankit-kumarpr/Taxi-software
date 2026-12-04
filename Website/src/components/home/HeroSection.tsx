@@ -2,12 +2,10 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Car, Clock, IndianRupee, ShieldCheck, Star, Users, Award } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
+import { Car, Clock, IndianRupee, ShieldCheck, Star } from "lucide-react";
 import { BookingForm } from "@/components/booking/BookingForm";
-import { siteConfig } from "@/lib/site";
 
-const HERO_TAXI = "/images/hero-taxi-main.jpg";
+const HERO_TAXI = "/images/hero-yellow-taxi.jpg";
 
 const features = [
   { icon: ShieldCheck, title: "Verified Drivers", subtitle: "100% Safety" },
@@ -15,6 +13,37 @@ const features = [
   { icon: Clock, title: "24/7 Support", subtitle: "Always Available" },
   { icon: Car, title: "Clean & Comfy", subtitle: "Well Maintained" },
 ];
+
+const ratingBadges = [
+  {
+    name: "App Store",
+    icon: "/images/tripadvisor-icon.webp",
+    reviews: "Coming Soon",
+    showStars: false,
+  },
+  {
+    name: "Google",
+    icon: "/images/google-icon.webp",
+    reviews: "2K+ reviews",
+    showStars: true,
+  },
+  {
+    name: "Play Store",
+    icon: "/images/playstore-icon.webp",
+    reviews: "Coming Soon",
+    showStars: false,
+  },
+];
+
+function RatingStars() {
+  return (
+    <span className="inline-flex items-center gap-0.5 text-[#f5a623]" aria-hidden>
+      {Array.from({ length: 5 }).map((_, i) => (
+        <Star key={i} className="h-2.5 w-2.5 fill-current sm:h-3 sm:w-3" />
+      ))}
+    </span>
+  );
+}
 
 export function HeroSection() {
   const reduce = useReducedMotion();
@@ -43,14 +72,6 @@ export function HeroSection() {
           transition={{ duration: 0.55, ease: "easeOut" }}
           className="order-2 lg:order-1"
         >
-          {/* Desktop only — phone pe badge form ke upar hai */}
-          <div className="mb-5 hidden lg:block">
-            <Badge>
-              <Star className="h-3.5 w-3.5 fill-orange text-orange" />
-              TrueWay Taxi — Trusted Cab Service Across India
-            </Badge>
-          </div>
-
           <h1 className="text-4xl font-extrabold leading-[1.05] tracking-tight text-[#0f2744] [text-shadow:0_1px_0_rgba(255,255,255,0.7)] sm:text-5xl lg:text-6xl">
             BOOK YOUR TAXI
             <span className="mt-1 block text-blue">ANYWHERE IN</span>
@@ -74,27 +95,25 @@ export function HeroSection() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border border-border/70 bg-white/90 px-4 py-3 text-sm text-[#334155] shadow-sm backdrop-blur-sm">
-            <div className="inline-flex items-center gap-2">
-              <Users className="h-4 w-4 text-blue" />
-              <span>
-                <span className="font-semibold text-[#0f2744]">{siteConfig.travellers}</span> Happy Travellers
-              </span>
-            </div>
-            <div className="inline-flex items-center gap-2">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[11px] font-black text-[#4285F4] shadow-sm ring-1 ring-border">
-                G
-              </span>
-              <span>
-                Google Rating <span className="font-semibold text-[#0f2744]">{siteConfig.rating}</span>
-              </span>
-            </div>
-            <div className="inline-flex items-center gap-2">
-              <Award className="h-4 w-4 text-orange" />
-              <span>
-                <span className="font-semibold text-[#0f2744]">{siteConfig.years}</span> Years of Trust
-              </span>
-            </div>
+          <div className="mt-8 flex w-full max-w-xl flex-nowrap items-center justify-between gap-1.5 rounded-full bg-white px-2.5 py-2.5 shadow-[0_8px_24px_rgba(15,39,68,0.12)] sm:gap-4 sm:px-5 sm:py-3.5">
+            {ratingBadges.map((badge) => (
+              <div key={badge.name} className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2.5">
+                <Image
+                  src={badge.icon}
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="h-6 w-6 shrink-0 object-contain sm:h-9 sm:w-9"
+                />
+                <div className="min-w-0 leading-tight">
+                  <p className="truncate text-[10px] font-bold text-[#0f2744] sm:text-sm">{badge.name}</p>
+                  {badge.showStars ? <RatingStars /> : null}
+                  <p className="truncate text-[8px] text-[#334155] sm:text-[11px]">
+                    {badge.showStars ? `(${badge.reviews})` : badge.reviews}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </motion.div>
 
@@ -102,15 +121,8 @@ export function HeroSection() {
           initial={reduce ? false : { opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.12, ease: "easeOut" }}
-          className="order-1 w-full max-w-xl space-y-3 lg:order-2 lg:ml-auto lg:space-y-0"
+          className="order-1 w-full max-w-xl lg:order-2 lg:ml-auto"
         >
-          {/* Phone only: badge above inquiry form */}
-          <div className="lg:hidden">
-            <Badge className="max-w-full text-[11px] leading-snug">
-              <Star className="h-3.5 w-3.5 shrink-0 fill-orange text-orange" />
-              <span className="min-w-0">TrueWay Taxi — Trusted Cab Service Across India</span>
-            </Badge>
-          </div>
           <BookingForm compact />
         </motion.div>
       </div>
